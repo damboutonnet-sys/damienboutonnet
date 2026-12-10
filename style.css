@@ -69,7 +69,7 @@ a:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
 /* Photos : pleine largeur de colonne, légendes discrètes */
 .hero { margin: 3.5rem 0 0; }
-.hero img { display: block; width: 100%; height: auto; max-height: 40rem; object-fit: cover; }
+.hero img { display: block; width: auto; max-width: 100%; height: auto; max-height: 46rem; }
 section .hero { margin-top: 2.5rem; }
 
 /* Sections : titre dans la marge gauche, contenu à droite */
@@ -109,11 +109,11 @@ h3 { margin: 2.25rem 0 0.6rem; font-family: var(--serif); font-weight: 500; font
 
 .gallery, .gallery-natural { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 2rem; align-items: start; }
 .gallery figure, .gallery-natural figure { margin: 0; }
-.gallery img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover; }
+.gallery img { display: block; width: 100%; height: auto; }
 .gallery-natural .wide { grid-column: 1 / -1; }
 .gallery-natural img { display: block; width: 100%; height: auto; }
 @media (min-width: 46rem) { .gallery-natural.three { grid-template-columns: repeat(3, 1fr); } }
-.gallery-natural.three figure:not(.wide) img { aspect-ratio: 4 / 3; object-fit: cover; }
+
 figcaption, .credit { margin-top: 0.4rem; font-size: 0.8rem; letter-spacing: 0.02em; color: var(--faint); }
 
 /* Page Enseignement : en-tête avec portrait */
@@ -121,7 +121,7 @@ header { margin-bottom: 1rem; }
 .head-grid { display: grid; gap: 2.5rem; }
 @media (min-width: 52rem) { .head-grid { grid-template-columns: minmax(0, 1fr) 18rem; align-items: end; } }
 .portrait { margin: 0; width: min(100%, 18rem); }
-.portrait img { display: block; width: 100%; height: auto; aspect-ratio: 900 / 1348; object-fit: cover; filter: grayscale(1) contrast(1.05); }
+.portrait img { display: block; width: 100%; height: auto; filter: grayscale(1) contrast(1.05); }
 .intro { margin-top: 3rem; max-width: 40rem; }
 .intro p { margin: 0 0 1rem; }
 @media (min-width: 60rem) { .intro, .titles { margin-left: 15rem; } }
@@ -156,7 +156,7 @@ footer p { margin: 0; }
 @media (min-width: 46rem) { .works { grid-template-columns: 1fr 1fr; } }
 @media (min-width: 60rem) { .works { margin-left: 15rem; } }
 .works a { display: block; text-decoration: none; color: var(--ink); }
-.works img { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.works img { display: block; width: 100%; height: auto; }
 .works .w-title { display: block; margin-top: 0.9rem; font-family: var(--serif); font-size: 1.5rem; line-height: 1.2; }
 .works .w-meta { display: block; margin-top: 0.25rem; font-size: 0.85rem; color: var(--faint); }
 .works a:hover .w-title { color: var(--accent); }
@@ -169,7 +169,7 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
 @media (min-width: 60rem) { .next-work { margin-left: 15rem; } }
 
 .gallery-natural.three { grid-auto-flow: dense; }
-@media (min-width: 46rem) { .gallery-natural.three .tall { grid-row: span 2; } .gallery-natural.three figure.tall img { aspect-ratio: 2 / 3; object-fit: cover; object-position: center bottom; } }
+
 
 /* Menu sur deux lignes : métier artistique, puis pédagogie */
 .nav .menus { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
@@ -177,12 +177,12 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
 @media (max-width: 40rem) { .nav .menus { align-items: flex-start; width: 100%; } }
 
 /* Page CV */
-.cv-head { display: grid; gap: 2rem; align-items: end; }
-@media (min-width: 60rem) { .cv-head { grid-template-columns: minmax(0,1fr) 15rem; } .cv-head .page-title, .cv-head .lede, .cv-head .cv-contact { margin-left: 15rem; } }
+.cv-head { display: grid; gap: 2.5rem; }
+@media (min-width: 60rem) { .cv-head .page-title, .cv-head .lede, .cv-head .cv-contact, .cv-head .cv-photo { margin-left: 15rem; } }
 .cv-head .page-title { font-size: clamp(3rem, 7vw, 5.4rem); }
 .cv-contact { margin: 1.2rem 0 0; font-size: 0.92rem; color: var(--soft); }
 .cv-photo { margin: 0; }
-.cv-photo img { display: block; width: 100%; max-width: 15rem; aspect-ratio: 1 / 1; object-fit: cover; }
+.cv-photo img { display: block; width: 100%; height: auto; }
 @media print {
   .nav, footer { display: none; }
   body { background: #fff; color: #000; }
@@ -190,11 +190,9 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
   .timeline li { break-inside: avoid; padding: 0.4rem 0; }
   section > h2 { position: static; }
 }
-/* grands formats dans les galeries */
-.gallery-natural.three .big { grid-column: 1 / -1; }
-@media (min-width: 46rem) {
-  .gallery-natural.three .big { grid-column: span 2; grid-row: span 2; align-self: stretch; }
-  .gallery-natural.three figure.big img { width: 100%; height: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-  .gallery-natural.three figure.tall { align-self: stretch; position: relative; }
-  .gallery-natural.three figure.tall img { position: absolute; inset: 0; height: 100%; aspect-ratio: auto; }
-}
+/* Galeries en rangées justifiées : chaque photo garde son cadrage d'origine, rien n'est coupé */
+.rows { margin-top: 2rem; display: flex; flex-direction: column; gap: 1rem; }
+.rows .row { display: flex; gap: 1rem; align-items: flex-start; }
+.rows figure { margin: 0; min-width: 0; }
+.rows img { display: block; width: 100%; height: auto; }
+@media (max-width: 45.99rem) { .rows .row { flex-direction: column; } .rows figure { flex: none !important; width: 100%; } }
