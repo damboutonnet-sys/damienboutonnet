@@ -170,3 +170,23 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
 
 .gallery-natural.three { grid-auto-flow: dense; }
 @media (min-width: 46rem) { .gallery-natural.three .tall { grid-row: span 2; } .gallery-natural.three figure.tall img { aspect-ratio: 2 / 3; object-fit: cover; object-position: center bottom; } }
+
+/* Menu sur deux lignes : métier artistique, puis pédagogie */
+.nav .menus { display: flex; flex-direction: column; align-items: flex-end; gap: 0.45rem; }
+.nav .menu-2 a { font-weight: 400; }
+@media (max-width: 40rem) { .nav .menus { align-items: flex-start; width: 100%; } }
+
+/* Page CV */
+.cv-head { display: grid; gap: 2rem; align-items: end; }
+@media (min-width: 60rem) { .cv-head { grid-template-columns: minmax(0,1fr) 15rem; } .cv-head .page-title, .cv-head .lede, .cv-head .cv-contact { margin-left: 15rem; } }
+.cv-head .page-title { font-size: clamp(3rem, 7vw, 5.4rem); }
+.cv-contact { margin: 1.2rem 0 0; font-size: 0.92rem; color: var(--soft); }
+.cv-photo { margin: 0; }
+.cv-photo img { display: block; width: 100%; max-width: 15rem; aspect-ratio: 3 / 4; object-fit: cover; }
+@media print {
+  .nav, footer { display: none; }
+  body { background: #fff; color: #000; }
+  section { margin-top: 1.5rem; break-inside: auto; }
+  .timeline li { break-inside: avoid; padding: 0.4rem 0; }
+  section > h2 { position: static; }
+}
