@@ -167,3 +167,6 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
 @media (min-width: 60rem) { section.work { display: block; margin-left: 15rem; } }
 .next-work { margin: 4rem 0 0; font-family: var(--serif); font-size: 1.15rem; }
 @media (min-width: 60rem) { .next-work { margin-left: 15rem; } }
+
+.gallery-natural.three { grid-auto-flow: dense; }
+@media (min-width: 46rem) { .gallery-natural.three .tall { grid-row: span 2; } .gallery-natural.three figure.tall img { aspect-ratio: 2 / 3; object-fit: cover; object-position: center bottom; } }
