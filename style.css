@@ -196,3 +196,8 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
 .rows figure { margin: 0; min-width: 0; }
 .rows img { display: block; width: 100%; height: auto; }
 @media (max-width: 45.99rem) { .rows .row { flex-direction: column; } .rows figure { flex: none !important; width: 100%; } }
+.more-photos { margin-top: 1rem; }
+.more-photos > summary { cursor: pointer; display: inline-block; padding: .55rem 0; font-weight: 500; border-bottom: 1px solid currentColor; list-style: none; }
+.more-photos > summary::-webkit-details-marker { display: none; }
+.more-photos > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
+.more-photos[open] > summary { margin-bottom: .5rem; }
