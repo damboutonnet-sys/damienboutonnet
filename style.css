@@ -201,3 +201,6 @@ section.work { border-top: 0; margin-top: 3rem; padding-top: 0; }
 .more-photos > summary::-webkit-details-marker { display: none; }
 .more-photos > summary:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
 .more-photos[open] > summary { margin-bottom: .5rem; }
+.listen { margin-top: .6rem; }
+.listen a { display: inline-block; font-weight: 500; padding-bottom: .1rem; border-bottom: 1px solid currentColor; text-decoration: none; }
+.listen a::before { content: "▸ "; }
